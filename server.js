@@ -5,7 +5,7 @@ const express = require("express");
 const cors = require("cors");
 
 // 3 - Importa a conexão com o banco de dados
-const db = require("../db.js");
+const db = require("./db.js");
 
 // 4 - Importar o session que permite gerenciar sessões de usuário
 const session = require("express-session");
