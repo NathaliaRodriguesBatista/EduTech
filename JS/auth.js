@@ -65,7 +65,7 @@ if(formLogin){
   // Le o que o usario digitou
   const email = document.getElementById("emailLogin").value;
   const senha = document.getElementById("senhaLogin").value;
-  const mensagem = document,getElementById("mensagemLogin");
+  const mensagem = document.getElementById("mensagemLogin");
   mensagem.textContent = ""; //APAGA MENSAGEM NO PARAGRAFO
 
   // VALIDACAO DE CAMPOS OBRIGATORIOS
