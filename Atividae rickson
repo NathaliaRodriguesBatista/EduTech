@@ -1,0 +1,32 @@
+// 1. Leitura de JSON com tratamento de erro
+function lerPedido(texto) {
+  try {
+    JSON.parse(texto);
+    return "Pedido lido";
+  } catch (erro) {
+    return "Não foi possível ler o pedido";
+  }
+}
+
+// 2. Validação simples de quantidade inteira >= 1
+function validar(texto) {
+  const n = Number(texto.trim());
+  return Number.isInteger(n) && n >= 1 ? "Aceita" : "Inválida";
+}
+
+// 3. Processamento completo do pedido (validação + cálculo + catch)
+function pedido(texto, falhar = false) {
+  const limpo = texto.trim();
+  const quantidade = Number(limpo);
+
+  if (limpo === "" || !Number.isInteger(quantidade) || quantidade < 1) {
+    return "Quantidade inválida";
+  }
+
+  try {
+    if (falhar) throw new Error("Falha simulada");
+    return "R$ " + (12 * quantidade);
+  } catch (erro) {
+    return "Não foi possível processar o pedido";
+  }
+}
